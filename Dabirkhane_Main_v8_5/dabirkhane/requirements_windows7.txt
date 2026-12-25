@@ -1,0 +1,8 @@
+# نصب نسخه‌ی دسکتاپ روی ویندوز ۷ — با Python 3.8.10 و PyQt5
+PyQt5>=5.15,<5.16
+PyQt5-sip
+
+pyproj>=3.2,<3.7
+
+# پردازش نقشه‌های برداری DWG/DXF (DWG به ODA File Converter نیاز دارد)
+ezdxf>=1.1,<1.2

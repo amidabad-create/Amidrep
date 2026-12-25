@@ -1,0 +1,114 @@
+/* نسخه ۷٫۲ — ظاهر آبی رسمی مطابق تصاویر هدف: نوار کناری سرمه‌ای، کارت‌های پاستلی، نمودارها */
+.v6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.v6-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+.v6-card b{display:block;font-size:24px;color:var(--pr)}.v6-card small{color:var(--mu)}
+.v6-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v6-toolbar input,.v6-toolbar select{flex:1;min-width:140px;width:auto}
+.v6-tbl{width:100%;border-collapse:collapse;font-size:14px}.v6-tbl th{background:#e3eefb;text-align:right;padding:6px;border-bottom:2px solid var(--pr2);position:sticky;top:0;color:var(--navy)}
+.v6-tbl td{padding:6px;border-bottom:1px solid var(--bd);vertical-align:top}.v6-tbl tr.v6-row{cursor:pointer}.v6-tbl tr.v6-row:hover{background:#eef4fb}
+.v6-tbl tr.warn td{background:rgba(234,88,12,.12)}.v6-scroll{overflow-x:auto}
+.v6-flag{display:inline-block;background:#dc2626;color:#fff;border-radius:6px;padding:0 8px;font-size:12px}
+.v6-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.v6-box{background:var(--sf);color:var(--tx);border-radius:12px;max-width:860px;width:100%;padding:14px;margin:auto}
+.v6-box h3{margin:0 0 6px;color:var(--pr)}
+.v6-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 10px}.v6-f .wide{grid-column:1/-1}
+.v6-sub{border:1px solid var(--bd);border-radius:8px;padding:8px;margin-top:10px}.v6-sub>b{color:var(--pr)}
+.v6-srow{border:1px dashed var(--bd);border-radius:8px;padding:6px;margin-top:6px;position:relative}
+.v6-req{color:#dc2626}.v6-sum{background:var(--bg);border-radius:8px;padding:6px 10px;margin-top:8px;white-space:pre-line;color:var(--mu)}
+.v6-lk{position:relative}.v6-dd{position:absolute;inset-inline:0;top:100%;background:var(--sf);border:1px solid var(--bd);border-radius:8px;z-index:5;max-height:200px;overflow:auto}
+.v6-dd div{padding:6px 8px;cursor:pointer}.v6-dd div:hover{background:var(--bg)}
+.v6-todo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--bd);padding:6px 0}.v6-todo:last-child{border:0}
+.v6-todo .t{flex:1;min-width:180px}.v6-todo button{font-size:12px;padding:3px 8px;margin:0}
+.v6-al{padding:6px 8px;border-radius:8px;margin-top:6px;cursor:pointer;background:var(--bg)}.v6-al.danger{border-right:4px solid #dc2626}.v6-al.warn{border-right:4px solid #ea580c}.v6-al.info{border-right:4px solid var(--pr2)}
+.v6-searchbtn{margin-right:auto!important}
+.v6-map{overflow:auto;max-height:70vh;border:1px solid var(--bd);border-radius:8px;background:#000}.v6-map img{display:block;cursor:crosshair}
+.v6-dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#dc2626;border:2px solid #fff;color:#fff;font-size:10px;text-align:center;line-height:12px}
+@media print{nav,header,.v6-noprint{display:none!important}}
+
+/* ===== نسخه ۷٫۲: رنگ‌بندی آبی، هدر بنر، نوار کناری سرمه‌ای ===== */
+:root{--pr:#1e5aa8;--pr2:#2563eb;--navy:#12365e;--ac:#2563eb;--bg:#eaf3fb;--bd:#c9d9ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pr:#3b82f6;--pr2:#2563eb;--navy:#0a1e35;--bg:#0d1826;--bd:#253a55}}
+:root[data-theme="dark"]{--pr:#3b82f6;--navy:#0a1e35}
+header{background:linear-gradient(90deg,#12365e,#1d4f8a)}
+header .hbg{background-image:url(/app/banner.jpg)}
+header h1{flex:none}
+#dashbtn{border:0;border-radius:8px;background:var(--pr2);color:#fff;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer;white-space:nowrap}
+#dashbtn:hover{filter:brightness(1.1)}#dashbtn.hide{display:none}
+/* کادرهای ورودی: ارتفاع کافی تا نوشته (به‌ویژه فارسی) بریده نشود */
+input,select{min-height:42px;line-height:1.6;padding:6px 10px;background:var(--sf)}
+textarea{min-height:110px;line-height:1.8;padding:8px 10px}
+.v6-f textarea{min-height:84px}
+input[type=checkbox]{min-height:0}
+/* نوار کناری (سمت راست) به‌جای سربرگ‌های افقی */
+nav .gh{flex:none;color:var(--mu);font-size:12px;font-weight:700;padding:8px 14px 2px}
+nav .v6-searchbtn{margin-right:0!important}
+@media (min-width:860px){
+  body{display:grid;grid-template-columns:236px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+  header{grid-column:1/-1}
+  nav{grid-column:1;grid-row:2;flex-direction:column;overflow-y:auto;overflow-x:hidden;gap:2px;align-self:start;position:sticky;top:0;max-height:100vh;
+      background:linear-gradient(180deg,#12365e,#1b4573);border-bottom:0;padding:8px 6px}
+  nav button{text-align:right;color:#d7e6f7;padding:9px 14px;width:100%}
+  nav button:hover{background:rgba(255,255,255,.12)}
+  nav button.on{background:var(--pr2);color:#fff}
+  nav .gh{color:#8fb3dd;padding-top:12px}
+  main{grid-column:2;grid-row:2;max-width:none;width:100%;padding:16px 20px}
+}
+/* داشبورد: کارت‌های رنگی */
+.v6-card{--c:#2563eb;background:color-mix(in srgb,var(--c) 12%,var(--sf));border-color:var(--c);border-right:6px solid var(--c)}
+.v6-card b{color:var(--c)}.v6-card small{color:var(--c);font-weight:600}
+.v6-card:nth-child(10n+2){--c:#16a34a}.v6-card:nth-child(10n+3){--c:#ea580c}.v6-card:nth-child(10n+4){--c:#7c3aed}.v6-card:nth-child(10n+5){--c:#2563eb}
+.v6-card:nth-child(10n+6){--c:#dc2626}.v6-card:nth-child(10n+7){--c:#0d9488}.v6-card:nth-child(10n+8){--c:#ca8a04}.v6-card:nth-child(10n+9){--c:#4f46e5}.v6-card:nth-child(10n+10){--c:#db2777}
+.card{border-radius:12px}
+button.b{background:var(--pr2)}button.b.s{background:#dbe8f8;color:var(--navy)}button.b.d{background:#dc2626}
+.v6-tbl th{background:#e3eefb;color:var(--navy)}
+
+/* ===== کارت‌های آماری داشبورد (مطابق تصاویر) ===== */
+.v6-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.v6-kpi{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px 14px;cursor:pointer;border:1px solid transparent}
+.v6-kpi .txt{flex:1;min-width:0}
+.v6-kpi .lab{font-size:13px;font-weight:700}
+.v6-kpi .num{font-size:19px;font-weight:800;line-height:1.4}
+.v6-kpi .unit{font-size:11px;opacity:.8}
+.v6-kpi .ico{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.v6-kpi.g{background:#e3f6e9;color:#14532d;border-color:#bfe8cd}.v6-kpi.g .lab,.v6-kpi.g .num{color:#16a34a}
+.v6-kpi.b{background:#e3effc;color:#172554;border-color:#c3dbf9}.v6-kpi.b .lab,.v6-kpi.b .num{color:#2563eb}
+.v6-kpi.o{background:#fdeee0;color:#431407;border-color:#fbd8b8}.v6-kpi.o .lab,.v6-kpi.o .num{color:#ea580c}
+.v6-kpi.p{background:#f1e8fb;color:#2e1065;border-color:#e0ccf8}.v6-kpi.p .lab,.v6-kpi.p .num{color:#7c3aed}
+.v6-kpi.t{background:#e0f5f0;color:#042f2e;border-color:#bfe9df}.v6-kpi.t .lab,.v6-kpi.t .num{color:#0d9488}
+
+/* ===== نمودارها ===== */
+.v6-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-bottom:12px}
+.v6-chart{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.v6-chart h3{margin:0 0 6px;font-size:14px;color:var(--pr)}
+.v6-chart svg{display:block;width:100%;height:auto}
+.v6-chart .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx);margin-top:4px}
+.v6-chart .lg span{display:inline-flex;align-items:center;gap:5px}
+.v6-chart .lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.v6-donutwrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.v6-donutwrap svg{flex:0 0 auto;max-width:200px}
+.v6-donutlg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.v6-donutlg div{display:flex;justify-content:space-between;gap:8px}
+.v6-donutlg .sq{display:inline-flex;align-items:center;gap:6px}
+.v6-donutlg .sq i{width:12px;height:12px;border-radius:3px}
+.v6-hbar{display:flex;align-items:center;gap:8px;margin:7px 0}
+.v6-hbar .lb{flex:0 0 190px;font-size:12.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.v6-hbar .bar{flex:1;height:13px;border-radius:7px;background:#e5eef9;position:relative;overflow:hidden}
+.v6-hbar .bar i{position:absolute;top:0;right:0;height:100%;border-radius:7px;display:block}
+.v6-hbar .vv{flex:0 0 44px;font-size:12px;font-weight:700;color:var(--navy)}
+
+/* ===== بخش پروانه: دکمه‌های هر فرم و نوار پرش ===== */
+.pfhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.pfhead>label{flex:1;min-width:220px}
+.pfbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pfbtns .b{margin:2px 0;padding:5px 12px;font-size:13px}
+#pnav{position:sticky;top:0;z-index:5;background:var(--sf);padding:6px 0;border-bottom:1px solid var(--bd);margin-bottom:6px}
+
+/* ===== نسخه ۷٫۳: نوار جمع‌شدنی نمودارهای هر بخش ===== */
+.v6-chead{display:flex;align-items:center;user-select:none;padding:2px 0}
+.v6-chead b{color:var(--pr)}
+.v6-chead:hover b{filter:brightness(1.2)}
+
+/* ---- نسخه ۷٫۵: نوار پیام‌های سیستمی زیر هدر ---- */
+body{grid-template-rows:auto auto 1fr}
+#sysbar{grid-column:1/-1;grid-row:2;align-self:start;border-bottom:1px solid #e6d9a8}
+nav{grid-row:3}
+main{grid-row:3}

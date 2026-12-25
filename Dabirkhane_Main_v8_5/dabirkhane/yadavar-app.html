@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e5aa7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>یادآور دهیاری — برنامه فردا</title>
+<style>
+  :root { --bg:#f2f6fb; --card:#ffffff; --ink:#1c2b3a; --muted:#6b7c8f; --accent:#0e5aa7; --accent2:#0f8a5f; --danger:#c0392b; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:Vazirmatn, Vazir, Tahoma, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:linear-gradient(135deg,#0e5aa7,#0f8a5f); color:#fff; padding:18px 16px 14px; }
+  header h1 { margin:0; font-size:19px; font-weight:700; }
+  header p { margin:4px 0 0; font-size:12px; opacity:.85; }
+  main { padding:14px; max-width:560px; margin:0 auto; }
+  .card { background:var(--card); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 2px 10px rgba(15,40,70,.08); }
+  .card h2 { margin:0 0 10px; font-size:15px; color:var(--accent); }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input, textarea, select { width:100%; padding:10px 12px; border:1px solid #d7e1ec; border-radius:10px; font:inherit; background:#fbfdff; }
+  input:focus, textarea:focus { outline:2px solid rgba(14,90,167,.25); border-color:var(--accent); }
+  button { border:0; border-radius:10px; padding:11px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  .primary { background:var(--accent); color:#fff; width:100%; margin-top:12px; }
+  .green { background:var(--accent2); color:#fff; width:100%; margin-top:8px; }
+  .ghost { background:#eef3fa; color:var(--accent); width:100%; margin-top:8px; }
+  .danger { background:#fdecea; color:var(--danger); width:100%; margin-top:8px; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .chip { background:#eef3fa; color:var(--accent); border:1px solid #d7e1ec; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700; }
+  .chip.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 4px; border-bottom:1px dashed #e3eaf3; font-size:14px; }
+  li:last-child { border-bottom:0; }
+  li .date { color:var(--accent); font-weight:700; white-space:nowrap; }
+  li .del { background:#fdecea; color:var(--danger); border-radius:8px; padding:6px 10px; font-size:12px; }
+  #msg { font-size:12.5px; margin-top:10px; min-height:18px; }
+  .ok { color:var(--accent2); } .err { color:var(--danger); }
+  .hint { font-size:11.5px; color:var(--muted); line-height:1.9; margin:6px 0 0; }
+  .badge { display:inline-block; background:rgba(255,255,255,.2); border-radius:8px; padding:2px 8px; font-size:11px; margin-inline-start:6px; }
+  .fixed { display:flex; gap:8px; margin-top:10px; }
+  .fixed > div { flex:1; background:#f4f8fc; border:1px dashed #c9d8e8; border-radius:10px; padding:8px 10px; font-size:12.5px; }
+  .fixed b { color:var(--accent); }
+  /* ---------- ماده ۱۳ اصلاحات ۸٫۰: دیتا پیکر شمسی و ساعت‌گرد (Dial) ---------- */
+  .ovl { position:fixed; inset:0; background:rgba(10,25,45,.55); display:flex; align-items:center; justify-content:center; z-index:50; }
+  .dlg { background:#fff; border-radius:16px; padding:14px; width:min(92vw, 360px); max-height:88vh; overflow:auto; }
+  .dlg h3 { margin:0 0 8px; font-size:15px; color:var(--accent); }
+  .calhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+  .calhead button { background:#eef3fa; color:var(--accent); padding:6px 12px; border-radius:8px; }
+  .calhead b { font-size:14px; color:var(--ink); }
+  .calgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+  .calgrid .dow { font-size:11px; color:var(--muted); text-align:center; padding:4px 0; font-weight:700; }
+  .calgrid .day { text-align:center; padding:8px 0; border-radius:8px; font-size:13.5px; cursor:pointer; }
+  .calgrid .day:hover, .calgrid .day.sel { background:var(--accent); color:#fff; font-weight:700; }
+  .calgrid .day.void { visibility:hidden; }
+  .dial { position:relative; width:250px; height:250px; margin:8px auto; border-radius:50%; background:#f0f5fb; border:2px solid #dbe6f2; }
+  .dial .pos { position:absolute; width:34px; height:34px; margin:-17px; display:flex; align-items:center; justify-content:center;
+               border-radius:50%; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .dial .pos.sel { background:var(--accent); color:#fff; }
+  .dialhand { position:absolute; left:50%; top:50%; width:2px; height:105px; background:var(--accent2);
+              transform-origin:top center; opacity:.35; }
+  .dialtitle { text-align:center; font-weight:700; color:var(--accent); margin-top:6px; }
+  .dlg .actions { display:flex; gap:8px; margin-top:10px; }
+  .dlg .actions button { flex:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>یادآور دهیاری <span class="badge" id="conn">—</span></h1>
+  <p>برنامه‌ی روزهای بعد را از هر جا روی فایل گیت‌هاب می‌گذارید؛ دبیرخانه با «دریافت و اعمال یادآورها» همان‌ها را به بخش «برنامه‌ها» اضافه می‌کند.</p>
+</header>
+<main>
+  <div class="card" id="setup">
+    <h2>تنظیم اتصال (یک بار)</h2>
+    <label>شناسه Gist (بخش انتهایی نشانی گیت‌هاب)</label>
+    <input id="gist" placeholder="مثلاً 1a2b3c4d5e6f7g8h9i0j">
+    <label>نام فایل در Gist</label>
+    <input id="fname" placeholder="dabirkhane-reminders.txt">
+    <label>توکن دسترسی گیت‌هاب (PAT با دسترسی gist)</label>
+    <input id="token" type="password" placeholder="ghp_...">
+    <button class="primary" onclick="saveSetup()">ذخیره تنظیمات روی این گوشی</button>
+    <p class="hint">توکن فقط در حافظه‌ی همین مرورگر (localStorage) ذخیره می‌شود و به هیچ سرور دیگری فرستاده نمی‌شود. برای ساخت توکن: گیت‌هاب ← Settings ← Developer settings ← Personal access tokens ← دسترسی gist.</p>
+  </div>
+
+  <div class="card">
+    <h2>برنامه‌های فعلی فایل</h2>
+    <ul id="list"><li>برای مشاهده، «بازخوانی از گیت‌هاب» را بزنید.</li></ul>
+    <div class="row">
+      <button class="ghost" onclick="load()">بازخوانی از گیت‌هاب</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>افزودن یادآور جدید</h2>
+    <label>تاریخ — دیتا پیکر شمسی یا انتخاب سریع</label>
+    <div class="row">
+      <button class="ghost" id="dg" onclick="openCalendar()" style="margin-top:0">📅 انتخاب از تقویم شمسی</button>
+    </div>
+    <div class="chips" id="quickdays"></div>
+    <p class="hint" id="dshow">تاریخ انتخابی: —</p>
+    <label>ساعت یادآور — ساعت‌گرد (مثل یادآور اندروید) یا درج سریع</label>
+    <div class="row">
+      <button class="ghost" onclick="openDial()" style="margin-top:0">🕓 انتخاب ساعت با ساعت‌گرد</button>
+    </div>
+    <div class="chips" id="hourchips"></div>
+    <div class="chips" id="minchips"></div>
+    <p class="hint" id="tshow">ساعت: «بدون ساعت» (یا از کادر زیر)</p>
+    <input id="t" inputmode="numeric" placeholder="مثلاً ۱۰:۳۰ (اختیاری)">
+    <label>عنوان یادآور</label>
+    <input id="ttl" placeholder="مثلاً جلسه با بخشداری">
+    <label>توضیح (اختیاری)</label>
+    <input id="n" placeholder="">
+    <div class="fixed">
+      <div>نوع: <b>یادآور</b> (ثابت)</div>
+      <div>وضعیت: <b>در انتظار</b> (ثابت)</div>
+    </div>
+    <button class="green" onclick="addOne()">افزودن به فایل گیت‌هاب</button>
+    <button class="danger" onclick="clearFile()">خالی‌کردن کل فایل (پس از اعمال در دبیرخانه)</button>
+    <p class="hint">«خالی کردن کل فایل» یک سطر توضیحی جای متن می‌گذارد (گیت‌هاب محتوای کاملاً خالی را نمی‌پذیرد؛ خطای ۴۲۲ نسخه‌ی قبل رفع شد).</p>
+  </div>
+
+  <div id="msg"></div>
+</main>
+<script>
+var KEY = 'dabirkhane-yadavar-cfg';
+var EMPTY = '# — خالی — یادآور تازه‌ای در این فایل نیست';
+var _hour = '', _min = '';
+function cfg(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+
+/* ---------------- تبدیل میلادی ↔ شمسی (الگوریتم استاندارد jalaali) ---------------- */
+function div(a,b){ return ~~(a/b); }
+function mod(a,b){ return a - ~~(a/b) * b; }
+function toJalaali(gy,gm,gd){ return d2j(g2d(gy,gm,gd)); }
+function jalCal(jy){
+  var breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  var bl=breaks.length, gy=jy+621, leapJ=-14, jp=breaks[0], jm,jump=0,leap,leapG,march,n,i;
+  for(i=1;i<bl;i+=1){ jm=breaks[i]; jump=jm-jp; if(jy<jm) break; leapJ=leapJ+div(jump,33)*8+div(mod(jump,33),4); jp=jm; }
+  n=jy-jp;
+  leapJ=leapJ+div(n,33)*8+div(mod(n,33)+3,4);
+  if(mod(jump,33)===4 && jump-n===4) leapJ+=1;
+  leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;
+  march=20+leapJ-leapG;
+  if(jump-n<6) n=n-jump+div(jump+4,33)*33;
+  leap=mod(mod(n+1,33)-1,4);
+  if(leap===-1) leap=4;
+  return {leap:leap,gy:gy,march:march};
+}
+function j2d(jy,jm,jd){
+  var r=jalCal(jy);
+  return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1;
+}
+function d2j(jdn){
+  var gy=d2g(jdn).gy, jy=gy-621, r=jalCal(jy), jdn1f=g2d(gy,3,r.march), jd,jm,k;
+  k=jdn-jdn1f;
+  if(k>=0){
+    if(k<=185){ jm=1+div(k,31); jd=mod(k,31)+1; return {jy:jy,jm:jm,jd:jd}; }
+    k-=186;
+  } else {
+    jy-=1; k+=179;
+    if(r.leap===1) k+=1;
+  }
+  jm=7+div(k,30); jd=mod(k,30)+1;
+  return {jy:jy,jm:jm,jd:jd};
+}
+function g2d(gy,gm,gd){
+  var d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*((gm+9)%12)+2,5)+gd-34840408;
+  d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;
+  return d;
+}
+function d2g(jdn){
+  var j,i,gd,gm,gy;
+  j=4*jdn+139361631;
+  j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;
+  i=div(mod(j,1461)/4)*5+308;
+  gd=div(mod(i,153)/5)+1;
+  gm=mod(div(i,153),12)+1;
+  gy=div(j,1461)-100100+div(8-gm,6);
+  return {gy:gy,gm:gm,gd:gd};
+}
+var MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function faDigits(s){ return String(s).replace(/\d/g,function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+function jStr(o){ return faDigits(o.jy+'/'+('0'+o.jm).slice(-2)+'/'+('0'+o.jd).slice(-2)); }
+function todayG(){ var d=new Date(); return {y:d.getFullYear(), m:d.getMonth()+1, d:d.getDate()}; }
+function addDaysG(g,n){ var d=new Date(g.y, g.m-1, g.d); d.setDate(d.getDate()+n); return {y:d.getFullYear(), m:d.getMonth()+1, d:d.getDate()}; }
+function gISO(g){ return g.y+'-'+('0'+g.m).slice(-2)+'-'+('0'+g.d).slice(-2); }
+
+/* ---------------- تنظیمات و API ---------------- */
+function saveSetup(){
+  var c = { gist: document.getElementById('gist').value.trim(),
+            fname: document.getElementById('fname').value.trim() || 'dabirkhane-reminders.txt',
+            token: document.getElementById('token').value.trim() };
+  if (!c.gist || !c.token) { msg('شناسه Gist و توکن هر دو لازم است.', false); return; }
+  localStorage.setItem(KEY, JSON.stringify(c));
+  fillSetup(); msg('تنظیمات ذخیره شد.', true); load();
+}
+function fillSetup(){
+  var c = cfg();
+  document.getElementById('gist').value = c.gist || '';
+  document.getElementById('fname').value = c.fname || '';
+  document.getElementById('token').value = c.token || '';
+  var b = document.getElementById('conn');
+  b.textContent = c.gist ? 'متصل' : 'تنظیم نشده';
+}
+function msg(t, ok){ var m = document.getElementById('msg'); m.textContent = t; m.className = ok ? 'ok' : 'err'; }
+function api(){
+  var c = cfg();
+  if (!c.gist || !c.token) { throw new Error('ابتدا تنظیمات اتصال را ذخیره کنید.'); }
+  return 'https://api.github.com/gists/' + c.gist;
+}
+function parseList(content){
+  var rows = [];
+  content.trim().split(/\r?\n/).forEach(function(ln){
+    ln = ln.trim(); if (!ln || ln.charAt(0) === '#') return;
+    var p = ln.split('|').map(function(x){ return x.trim(); });
+    var r = { date: p[0] || '', title: p[1] || p[0], time: '', note: '' };
+    var rest = p.slice(2);
+    if (rest.length && /^\s*\d{1,2}[:.]\d{2}\s*$/.test(rest[0].replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }))) {
+      r.time = rest.shift();
+    }
+    r.note = rest.join(' | ');
+    rows.push(r);
+  });
+  return rows;
+}
+function render(rows){
+  var ul = document.getElementById('list');
+  ul.innerHTML = '';
+  if (!rows.length) { ul.innerHTML = '<li>فایل خالی است — برنامه‌ای روی گیت‌هاب نیست.</li>'; return; }
+  rows.forEach(function(r, i){
+    var li = document.createElement('li');
+    var left = document.createElement('div');
+    left.innerHTML = '<span class="date">' + esc(r.date || '—') + (r.time ? ' ساعت ' + esc(r.time) : '') + '</span> ' + esc(r.title) + (r.note ? ' <small style="color:#6b7c8f">(' + esc(r.note) + ')</small>' : '');
+    var del = document.createElement('button');
+    del.className = 'del'; del.textContent = 'حذف';
+    del.onclick = function(){ rows.splice(i, 1); write(rows, 'سطر حذف شد و فایل به‌روزرسانی شد.'); };
+    li.appendChild(left); li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+function esc(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function gh(method, body){
+  var c = cfg();
+  return fetch(api(), {
+    method: method,
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + c.token,
+               'Content-Type': 'application/json', 'User-Agent': 'dabirkhane-yadavar' },
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){
+    if (!r.ok) throw new Error('خطای گیت‌هاب (' + r.status + '): شناسه/توکن/دسترسی توکن را بررسی کنید.');
+    return r.json();
+  });
+}
+function contentOf(rows){
+  if (!rows.length) return EMPTY;   // ماده ۱۳: گیت‌هاب محتوای خالی را با 422 رد می‌کند
+  return rows.map(function(r){ return [r.date, r.title, r.time, r.note].filter(Boolean).join(' | '); }).join('\n');
+}
+function write(rows, okmsg){
+  var c = cfg();
+  var body = { files: {} };
+  body.files[c.fname] = { content: contentOf(rows) };
+  msg('در حال ذخیره روی گیت‌هاب…', true);
+  gh('PATCH', body).then(function(){ msg(okmsg, true); render(rows); }).catch(function(e){ msg(e.message, false); });
+}
+function load(){
+  msg('در حال بازخوانی…', true);
+  gh('GET').then(function(r){
+    var f = r.files && r.files[(cfg().fname || 'dabirkhane-reminders.txt')];
+    render(parseList((f && f.content) || ''));
+    msg('فایل خوانده شد — ' + ((f && f.content || '').trim().split('\n').filter(Boolean).length) + ' سطر.', true);
+  }).catch(function(e){ msg(e.message, false); });
+}
+var _selJ = null;   // تاریخ شمسی انتخابی {jy,jm,jd}
+function currentJDate(){
+  return _selJ ? jStr(_selJ) : '';
+}
+function addOne(){
+  var d = currentJDate();
+  var ttl = document.getElementById('ttl').value.trim();
+  var freeT = document.getElementById('t').value.trim();
+  var n = document.getElementById('n').value.trim();
+  if (!ttl) { msg('عنوان یادآور را بنویسید.', false); return; }
+  if (!d) { msg('تاریخ را انتخاب کنید.', false); return; }
+  var time = freeT || ((_hour || _min) ? faDigits((_hour || '8') + ':' + ('0' + (_min || '0')).slice(-2)) : '');
+  gh('GET').then(function(r){
+    var c = cfg();
+    var f = r.files && r.files[c.fname];
+    var rows = parseList((f && f.content) || '');
+    rows.push({ date: d, title: ttl, time: time, note: n });
+    write(rows, 'یادآور «' + ttl + '» برای ' + d + (time ? ' ساعت ' + time : '') + ' ثبت شد ✅');
+    document.getElementById('ttl').value = ''; document.getElementById('n').value = '';
+    _hour = _min = ''; buildChips(); updateTimeShow(); document.getElementById('t').value = '';
+  }).catch(function(e){ msg(e.message, false); });
+}
+function clearFile(){
+  if (!confirm('کل فایل روی گیت‌هاب خالی شود؟ (مطمئن شوید دبیرخانه قبلاً «دریافت و اعمال» را زده است)')) return;
+  write([], 'فایل خالی شد ✅');
+}
+/* ---------------- انتخاب سریع تاریخ و ساعت ---------------- */
+function buildQuickDays(){
+  var host = document.getElementById('quickdays');
+  host.innerHTML = '';
+  [{t:'امروز', n:0},{t:'فردا', n:1},{t:'پس‌فردا', n:2},{t:'۴ روز بعد', n:3},{t:'یک هفته بعد', n:7}].forEach(function(o){
+    var g = addDaysG(todayG(), o.n);
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = o.t + ' (' + jStr(toJalaali(g.y, g.m, g.d)) + ')';
+    b.onclick = function(){
+      document.getElementById('dg').value = gISO(g);
+      showDate();
+      host.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    };
+    host.appendChild(b);
+  });
+}
+function showDate(){
+  var d = currentJDate();
+  document.getElementById('dshow').textContent = 'تاریخ انتخابی: ' + (d || '—');
+}
+function buildChips(){
+  var hh = document.getElementById('hourchips'), mm = document.getElementById('minchips');
+  hh.innerHTML = ''; mm.innerHTML = '';
+  [6,7,8,9,10,11,12,13,14,15,16,17,18].forEach(function(h){
+    var b = document.createElement('button');
+    b.className = 'chip' + (String(_hour) === String(h) ? ' on' : '');
+    b.textContent = faDigits(h);
+    b.onclick = function(){ _hour = String(h); buildChips(); updateTimeShow(); };
+    hh.appendChild(b);
+  });
+  ['۰۰','۱۵','۳۰','۴۵'].forEach(function(m, i){
+    var b = document.createElement('button');
+    b.className = 'chip' + (_min === String(i*15) ? ' on' : '');
+    b.textContent = m;
+    b.onclick = function(){ _min = String(i*15); buildChips(); updateTimeShow(); };
+    mm.appendChild(b);
+  });
+}
+function updateTimeShow(){
+  var t = (document.getElementById('t').value || '').trim();
+  var s = t || ((_hour || _min) ? faDigits((_hour || '8') + ':' + ('0' + (_min || '0')).slice(-2)) : '');
+  document.getElementById('tshow').textContent = 'ساعت: ' + (s || 'بدون ساعت');
+}
+document.getElementById('t').addEventListener('input', updateTimeShow);
+fillSetup();
+buildQuickDays();
+buildChips();
+updateTimeShow();
+// تاریخ پیش‌فرض: فردا (شمسی)
+(function(){ var g = addDaysG(todayG(), 1); _selJ = toJalaali(g.y, g.m, g.d); })();
+showDate();
+
+/* ---------------- دیتا پیکر شمسی (ماده ۱۳ اصلاحات ۸٫۰) ---------------- */
+var DOW = ['ش','ی','د','س','چ','پ','ج'];
+function jMonthLen(jy, jm){ return jm === 12 ? (j2d(jy+1,1,1) - j2d(jy,12,1)) : (j2d(jy, jm+1, 1) - j2d(jy, jm, 1)); }
+function jDow(jy, jm, jd){
+  var g = d2g(j2d(jy, jm, jd));
+  return new Date(g.gy, g.gm - 1, g.gd).getDay();   // 0=یکشنبه … 6=شنبه (JS)
+}
+function openCalendar(){
+  var base = _selJ || toJalaali(todayG().y, todayG().m, todayG().d);
+  var st = { jy: base.jy, jm: base.jm };
+  var ovl = document.createElement('div');
+  ovl.className = 'ovl'; ovl.id = 'calovl';
+  document.body.appendChild(ovl);
+
+  function draw(){
+    var len = jMonthLen(st.jy, st.jm);
+    var first = jDow(st.jy, st.jm, 1);          // 0=یکشنبه
+    var off = (first + 1) % 7;                  // ستون اول «ش»
+    var html = '<div class="dlg"><h3>انتخاب تاریخ (شمسی)</h3><div class="calhead">' +
+      '<button id="cprev">‹ ماه قبل</button><b>' + MONTHS[st.jm - 1] + ' ' + faDigits(st.jy) + '</b><button id="cnext">ماه بعد ›</button></div>' +
+      '<div class="calgrid">' + DOW.map(function(d){ return '<div class="dow">' + d + '</div>'; }).join('');
+    for (var i = 0; i < off; i++) html += '<div class="day void"></div>';
+    for (var d = 1; d <= len; d++) {
+      var sel = _selJ && _selJ.jy === st.jy && _selJ.jm === st.jm && _selJ.jd === d;
+      html += '<div class="day' + (sel ? ' sel' : '') + '" data-d="' + d + '">' + faDigits(d) + '</div>';
+    }
+    html += '</div><div class="actions"><button class="ghost" id="cclose">بستن</button></div></div>';
+    ovl.innerHTML = html;
+    ovl.querySelector('#cprev').onclick = function(){ st.jm--; if (st.jm === 0) { st.jm = 12; st.jy--; } draw(); };
+    ovl.querySelector('#cnext').onclick = function(){ st.jm++; if (st.jm === 13) { st.jm = 1; st.jy++; } draw(); };
+    ovl.querySelector('#cclose').onclick = function(){ ovl.remove(); };
+    Array.prototype.forEach.call(ovl.querySelectorAll('.day[data-d]'), function(el){
+      el.onclick = function(){
+        _selJ = { jy: st.jy, jm: st.jm, jd: +el.getAttribute('data-d') };
+        ovl.remove(); showDate();
+      };
+    });
+  }
+  draw();
+}
+
+/* ---------------- ساعت‌گرد (Dial Time Picker — ماده ۱۳ اصلاحات ۸٫۰) ---------------- */
+function openDial(){
+  var st = { mode: 'hour', hour: _hour ? +_hour : 8, min: _min ? +_min : 0 };
+  var ovl = document.createElement('div');
+  ovl.className = 'ovl'; ovl.id = 'dialovl';
+  document.body.appendChild(ovl);
+
+  function draw(){
+    var R = 107, CX = 125, CY = 125;
+    var html = '<div class="dlg"><h3>انتخاب ساعت با ساعت‌گرد</h3><div class="dial" id="dial"><div class="dialhand" id="hand"></div></div>' +
+      '<div class="dialtitle" id="dtitle"></div>' +
+      '<div class="actions"><button class="ghost" id="dclear">بدون ساعت</button><button class="ghost" id="dclose">بستن</button><button class="primary" id="dok" style="margin-top:0">تایید</button></div></div>';
+    ovl.innerHTML = html;
+    var dial = ovl.querySelector('#dial');
+    var vals = st.mode === 'hour' ? range24() : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+    vals.forEach(function(v, i){
+      var ang = (360 / vals.length) * i - 90;         // ساعت ۱ بالا (ساعت‌گرد مثل اندروید)
+      if (st.mode === 'hour') ang = (360 / 12) * ((v % 12) - 1) - 90 + 360;
+      var rad = ang * Math.PI / 180;
+      var el = document.createElement('div');
+      el.className = 'pos';
+      el.style.left = (CX + Math.cos(rad) * R) + 'px';
+      el.style.top = (CY + Math.sin(rad) * R) + 'px';
+      el.textContent = st.mode === 'hour' ? faDigits(v === 24 ? '24' : v) : faDigits(('0' + v).slice(-2));
+      var cur = st.mode === 'hour' ? st.hour : st.min;
+      if (v === cur || (st.mode === 'hour' && cur > 12 && v === cur - 12)) el.classList.add('sel');
+      el.onclick = function(){
+        if (st.mode === 'hour') {
+          // انتخاب ۲۴ ساعته: اگر ساعت بزرگ (>12) انتخاب شد همان بماند؛ دو دور: اول ۱-۱۲، با دکمه بعدی عصر
+          st.hour = v;
+          st.mode = 'min';
+        } else {
+          st.min = v;
+        }
+        draw();
+      };
+      dial.appendChild(el);
+      if ((st.mode === 'hour' && (cur === v || (cur > 12 && v === cur - 12) || (cur <= 12 && v === cur))) ||
+          (st.mode === 'min' && cur === v)) {
+        ovl.querySelector('#hand').style.transform = 'rotate(' + (ang + 90) + 'deg)';
+      }
+    });
+    ovl.querySelector('#dtitle').textContent = (st.mode === 'hour' ? 'ساعت را انتخاب کنید' : 'دقیقه را انتخاب کنید') +
+      ' — فعلی: ' + faDigits(st.hour + ':' + ('0' + st.min).slice(-2));
+    ovl.querySelector('#dok').onclick = function(){
+      _hour = String(st.hour); _min = String(st.min);
+      buildChips(); updateTimeShow(); ovl.remove();
+    };
+    ovl.querySelector('#dclose').onclick = function(){ ovl.remove(); };
+    ovl.querySelector('#dclear').onclick = function(){ _hour = _min = ''; buildChips(); updateTimeShow(); ovl.remove(); };
+  }
+  function range24(){
+    var out = [];
+    for (var i = 1; i <= 23; i++) out.push(i);
+    out.push(24);   // شبانه
+    return out;
+  }
+  draw();
+}
+</script>
+</body>
+</html>
