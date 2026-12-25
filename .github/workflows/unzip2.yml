@@ -1,0 +1,21 @@
+name: Unzip Archives
+
+on:
+  workflow_dispatch:  # اجرای دستی
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # نیاز به مجوز نوشتن برای commit
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip all archives
+        uses: postleo/unzipp@v1
+        with:
+          pattern: '**/*.zip'        # الگوی جستجو برای فایل‌های zip
+          destination: 'alongside'   # استخراج در کنار فایل zip اصلی
+          delete-zip: true           # حذف فایل zip اصلی پس از استخراج
+          commit: true               # commit خودکار نتایج استخراج شده
